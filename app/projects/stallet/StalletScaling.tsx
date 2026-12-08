@@ -73,7 +73,7 @@ export function StalletScaling() {
   const [selected, setSelected] = useState<StalletScreenshot | null>(null);
 
   return (
-    <ProjectStage id="stallet-scaling" number={4} title="AI-assisted scaling & refinement" accent="lime" defaultOpen>
+    <ProjectStage id="stallet-scaling" number={4} title="AI-assisted scaling & refinement" accent="lime">
       <h3 className="case-heading text-h3">Scaling five secondary pages with a system in place</h3>
       <div className="case-copy mt-4 max-w-[66ch]!">
         <p>Once the visual language, grid rules, and core event discovery flows were locked, I used AI-assisted workflows to rapidly scaffold the remaining pages of the site—covering editorial storytelling (About Stallet), conversion flows (Membership and Gift cards), and everyday visitor utilities (Contact &amp; directions, FAQ).</p>

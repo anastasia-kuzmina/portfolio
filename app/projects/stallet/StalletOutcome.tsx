@@ -17,7 +17,7 @@ const outcomes = [
 
 export function StalletOutcome() {
   return (
-    <ProjectStage id="stallet-outcome" number={5} title="Project outcome" accent="lime" defaultOpen>
+    <ProjectStage id="stallet-outcome" number={5} title="Project outcome" accent="lime">
       <p className="max-w-[66ch] text-lg leading-[1.65] text-zinc-300">
         The redesign delivered a cohesive, developer-ready foundation for Stallet—uniting clearer concert discovery with a modular web and social media system the venue team can run independently.
       </p>

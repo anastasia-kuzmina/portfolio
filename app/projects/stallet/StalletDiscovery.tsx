@@ -157,7 +157,7 @@ export function StalletDiscovery() {
 
   return (
     <div className="mt-16 min-[744px]:mt-20">
-      <ProjectStage id={ID} number={1} title="Discovery & information architecture" accent="lime" defaultOpen>
+      <ProjectStage id={ID} number={1} title="Discovery & information architecture" accent="lime">
         <div className="grid gap-8 md:grid-cols-3">
           {summary.map(({ title, body, icon }) => (
             <article key={title} className="case-entry grid gap-2">

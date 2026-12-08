@@ -122,7 +122,7 @@ export function StalletCoreExperience() {
   const openCalendar = () => setSelected(screens.calendar);
 
   return (
-    <ProjectStage id="stallet-core-experience" number={3} title="Core experience: Event discovery" accent="lime" defaultOpen>
+    <ProjectStage id="stallet-core-experience" number={3} title="Core experience: Event discovery" accent="lime">
       <p className="case-copy">
         With the visual system in place, I focused on the two flows that drive ticket sales: narrowing down upcoming concerts by date across desktop and mobile, and giving every event a clear, flexible detail page.
       </p>

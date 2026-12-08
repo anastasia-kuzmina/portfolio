@@ -62,7 +62,7 @@ export function StalletSystem() {
   const { artists, ...mediaAssets } = STALLET_SYSTEM_ASSETS;
 
   return (
-    <ProjectStage id="stallet-ui-system" number={2} title="UI system & social assets" accent="lime" defaultOpen>
+    <ProjectStage id="stallet-ui-system" number={2} title="UI system & social assets" accent="lime">
       <div className="grid gap-12 min-[744px]:gap-16">
         <p className="case-copy">
           Rather than redesigning Stallet&apos;s identity from scratch, I translated the existing brand guidelines into a modular web UI system built incrementally alongside key screens, and extended the same seasonal language into reusable social media templates.

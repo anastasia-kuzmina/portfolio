@@ -1,3 +1,4 @@
+import { ProjectStage } from "../ProjectStage";
 import { CallvickFeatureCard } from "./CallvickFeatureCard";
 
 const outcomes = [
@@ -20,13 +21,7 @@ const outcomes = [
 
 export function CallvickOutcomes() {
   return (
-    <section id="callvick-outcomes" className="border-t border-(--case-rule) py-(--case-section-space)" aria-labelledby="callvick-outcomes-title">
-      <h2
-        id="callvick-outcomes-title"
-        className="case-section-heading mb-8"
-      >
-        4. Project outcomes
-      </h2>
+    <ProjectStage id="callvick-outcomes" number={4} title="Project outcomes" accent="teal">
       <div className="grid gap-8 min-[744px]:grid-cols-3">
         {outcomes.map(({ icon, title, body }) => (
           <CallvickFeatureCard
@@ -37,6 +32,6 @@ export function CallvickOutcomes() {
           />
         ))}
       </div>
-    </section>
+    </ProjectStage>
   );
 }
