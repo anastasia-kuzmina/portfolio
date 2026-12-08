@@ -1,0 +1,84 @@
+.viewport {
+  --bulb-center: 30cqi 142.5cqi;
+  --bulb-tail: clamp(128px, 22dvh, 248px);
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--bulb-tail));
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 1.5 * var(--bulb-tail)),
+    transparent
+  );
+  z-index: -1;
+  overflow: clip;
+  isolation: isolate;
+  container-type: inline-size;
+  pointer-events: none;
+  background-color: var(--color-background);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--bulb-center);
+}
+
+.pair::before {
+  /* Extend the blend base past the crop while the shared pair moves. */
+  content: "";
+  position: absolute;
+  inset: -128px;
+  background: var(--color-background);
+}
+
+.light {
+  --bulb-unit: calc(100cqi / 390);
+  position: absolute;
+  left: calc(var(--light-x) * var(--bulb-unit));
+  top: calc(var(--light-y) * var(--bulb-unit));
+  width: calc(var(--asset-width) * var(--bulb-unit));
+  transform-origin: top left;
+}
+
+.light img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The positions include the padding around each exported Figma blur. */
+.orange {
+  --light-x: -311.524;
+  --light-y: 98.509;
+  --asset-width: 837.504;
+  transform: matrix(0.98519892, -0.1714149, 0.03324206, 0.99944735, 0, 0);
+}
+
+.pink {
+  --light-x: 534.572;
+  --light-y: 743.403;
+  --asset-width: 948.642;
+  transform: matrix(-0.72746217, 0.68614775, -0.17744488, -0.98413074, 0, 0);
+  mix-blend-mode: hue;
+}
+
+@media (min-width: 744px) {
+  .viewport {
+    --bulb-center: 19.3cqi 44.8cqi;
+  }
+
+  .light {
+    --bulb-unit: calc(100cqi / 1440);
+  }
+
+  .orange {
+    --light-x: -360.534;
+    --light-y: -37.384;
+    --asset-width: 1247.7;
+  }
+
+  .pink {
+    --light-x: 899.966;
+    --light-y: 923.369;
+    --asset-width: 1413.27;
+  }
+}

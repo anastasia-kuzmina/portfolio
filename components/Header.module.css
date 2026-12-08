@@ -1,0 +1,89 @@
+.header {
+  --header-top: 24px;
+  container-type: inline-size;
+  margin-inline: var(--page-padding-inline);
+  padding-top: var(--header-top);
+}
+
+.name {
+  /* The mobile reference is 64.04px across 358px of content width. */
+  --name-width-size: min(4.0025rem, 17.8883cqi);
+  --name-lines: 2;
+
+  /* Leave room for the menu row and its 8px gap on short screens. */
+  font-size: min(
+    var(--name-width-size),
+    max(
+      1rem,
+      (100cqb - var(--header-top) - 0.5rem - var(--text-metatext)) /
+        (var(--name-lines) * var(--text-display-1--line-height))
+    )
+  );
+}
+
+.wordmark {
+  display: block;
+  white-space: pre-line;
+  color: var(--wordmark-rest, var(--color-white));
+  cursor: default;
+}
+
+.wordmarkLink {
+  --wordmark-hover: var(--clickable-text-hover);
+  cursor: pointer;
+  transition: color 200ms ease-out;
+}
+
+.wordmarkLink[data-accent="orange"] {
+  --wordmark-hover: color-mix(in srgb, var(--color-accent-orange) 80%, transparent);
+}
+
+.wordmarkLink[data-accent="teal"] {
+  --wordmark-hover: color-mix(in srgb, var(--color-accent-teal) 80%, transparent);
+}
+
+.wordmarkLink[data-accent="lime"] {
+  --wordmark-hover: color-mix(in srgb, var(--color-accent-lime) 80%, transparent);
+}
+
+.wordmarkLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .wordmarkLink[href]:hover {
+    color: var(--wordmark-hover);
+  }
+}
+
+@media (min-width: 744px) {
+  .header {
+    --header-top: 40px;
+  }
+
+  .name {
+    /* Preserve the desktop reference ratio of 135px to 1360px. */
+    --name-width-size: 9.92647cqi;
+    --name-lines: 1;
+  }
+
+  .wordmark {
+    white-space: nowrap;
+  }
+}
+
+.projectHeader {
+  inline-size: 100%;
+  margin-inline: 0;
+  color: var(--color-off-white);
+}
+
+.projectMetadata {
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.projectHeader .name {
+  font-size: var(--name-width-size);
+}

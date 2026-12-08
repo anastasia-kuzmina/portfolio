@@ -1,0 +1,294 @@
+.platform {
+  display: grid;
+  min-width: 0;
+  gap: 48px;
+}
+
+.userFlow {
+  display: grid;
+  align-items: start;
+  gap: var(--stage-gap);
+}
+
+.diagram,
+.stage {
+  min-width: 0;
+  border-radius: var(--radius-card-lg);
+  background: var(--color-background);
+}
+
+.diagramButton {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-height: 540px;
+  padding: 48px 12px 12px;
+  place-items: center;
+  cursor: zoom-in;
+}
+
+.diagramButton img {
+  display: block;
+  width: 100%;
+  max-height: 478px;
+  height: auto;
+  object-fit: contain;
+}
+
+.expandLabel,
+.lightboxButton {
+  border: 1px solid var(--color-white-40);
+  border-radius: 9999px;
+  color: var(--color-off-white);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.expandLabel {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  padding: 7px 10px;
+  background: var(--color-background);
+}
+
+.diagramButton:hover .expandLabel,
+.lightboxButton:hover {
+  border-color: var(--color-accent-teal);
+  color: var(--color-accent-teal);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  height: 420px;
+  border: 1px solid var(--case-frame-line);
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: clip;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-white-10);
+  background: var(--case-mat);
+  color: var(--color-opacity-3);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.zoomHint {
+  margin-inline-start: auto;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.preview,
+.lightboxViewport {
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--color-white-40) var(--color-background);
+  scrollbar-width: thin;
+}
+
+.preview {
+  overflow: hidden auto;
+  overflow-anchor: none;
+}
+
+.previewContent {
+  padding: clamp(8px, 1.5vw, 20px);
+}
+
+.prototypeImages {
+  display: grid;
+  max-width: 1280px;
+  gap: 16px;
+  margin-inline: auto;
+  animation: preview-enter 150ms ease-out both;
+}
+
+@keyframes preview-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.prototypeButton {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  cursor: zoom-in;
+}
+
+.prototypeButton img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scrollHint {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 26px 8px 8px;
+  background: linear-gradient(transparent, var(--color-background) 85%);
+  color: var(--color-off-white);
+  font-size: 0.6875rem;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.scrollHint[data-visible="true"] {
+  opacity: 1;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(96vw, 1600px);
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--color-white-40);
+  border-radius: var(--radius-card-lg);
+  background: var(--color-background);
+  color: var(--color-off-white);
+}
+
+.lightbox[open] {
+  animation: lightbox-in 180ms ease-out both;
+}
+
+.lightbox[open][data-closing] {
+  animation: lightbox-out 160ms ease-in both;
+}
+
+.lightbox::backdrop {
+  background: rgb(0 0 0 / 84%);
+  opacity: 1;
+  transition: opacity 160ms ease;
+}
+
+.lightbox[data-closing]::backdrop {
+  opacity: 0;
+}
+
+@starting-style {
+  .lightbox[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lightbox-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.lightboxPanel {
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.lightboxHeader,
+.lightboxActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lightboxHeader {
+  justify-content: space-between;
+  padding: 12px clamp(12px, 2vw, 24px);
+  border-bottom: 1px solid var(--color-white-10);
+}
+
+.lightboxButton {
+  min-height: 34px;
+  padding-inline: 12px;
+  cursor: pointer;
+}
+
+.lightboxViewport {
+  overflow: auto;
+  padding: clamp(8px, 2vw, 24px);
+}
+
+.lightboxImage {
+  display: block;
+  width: min(100%, var(--media-natural-width));
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--radius-card);
+}
+
+.lightboxImage[data-zoomed="true"] {
+  width: max(175%, var(--media-natural-width));
+  max-width: none;
+  margin-inline: 0;
+}
+
+.platform :is(.preview, .diagramButton, .prototypeButton, .lightboxButton, .lightboxViewport):focus-visible {
+  outline: 2px solid var(--color-accent-teal);
+  outline-offset: -2px;
+}
+
+:global(html):has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+@media (min-width: 744px) {
+  .platform {
+    gap: 64px;
+  }
+
+  .userFlow {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .stage {
+    height: 500px;
+  }
+
+  .caption {
+    padding: 10px 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    height: 560px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prototypeImages,
+  .lightbox[open],
+  .lightbox[open][data-closing] {
+    animation: none;
+  }
+
+  .scrollHint,
+  .lightbox::backdrop {
+    transition: none;
+  }
+}

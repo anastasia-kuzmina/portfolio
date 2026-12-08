@@ -1,0 +1,234 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.cardLink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: -2px;
+}
+
+.preview {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 358 / 176.04;
+}
+
+.callvick {
+  --desktop-image-y: 34%;
+  --mobile-image-x: 22%;
+}
+
+.image {
+  object-fit: cover;
+  object-position: var(--mobile-image-x, 50%) center;
+}
+
+.backdrop {
+  display: none;
+}
+
+.details {
+  display: grid;
+  row-gap: 16px;
+  margin-top: 4px;
+  padding: 16px;
+  border: 1px solid var(--color-white-40);
+  border-top: 0;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  font-size: min(3rem, 13.40782cqi);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.number {
+  font-weight: 400;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tags li {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 7px;
+  border: 1px solid var(--color-white-10);
+  background: var(--color-white-10);
+  white-space: pre;
+}
+
+@media (width < 744px) {
+  .tags li {
+    font-size: 0.7754rem;
+  }
+}
+
+.callvick .tags {
+  color: var(--color-off-white);
+}
+
+@media (min-width: 744px) {
+  .card {
+    --project-chip-background: #141414;
+    --title-inset: 3.2103%;
+    --number-width: 1.25em;
+
+    display: grid;
+    grid-template-columns: 61.7647% minmax(0, 1fr);
+    min-height: 287px;
+  }
+
+  .card::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 0.5px;
+    background: var(--color-white-40);
+    pointer-events: none;
+    content: "";
+  }
+
+  .preview {
+    display: none;
+  }
+
+  .details {
+    grid-column: 2;
+    align-self: start;
+    row-gap: 24px;
+    margin-top: 0;
+    width: min(440px, 100% - min(80px, 5.88235cqi));
+    padding: 48px 0 24px;
+    border: 0;
+    background: transparent;
+  }
+
+  .tags {
+    gap: 12px;
+    margin-top: 0;
+  }
+
+  .tags li {
+    background: var(--project-chip-background);
+  }
+
+  .stallet .tags {
+    gap: 12.4px;
+  }
+
+  .stallet .tags li {
+    font-size: 0.7754rem;
+  }
+
+  .title {
+    position: absolute;
+    top: calc(50% + 0.75px);
+    left: var(--title-inset);
+    transform: translateY(-50%);
+    font-size: min(7.5rem, 8.82353cqi);
+    letter-spacing: -0.02em;
+  }
+
+  .number {
+    display: block;
+    flex: 0 0 var(--number-width);
+    color: var(--color-white);
+    font-weight: 300;
+  }
+
+  .stallet {
+    --title-inset: 3.7985%;
+    --number-width: 1.00833em;
+  }
+
+  .stallet .name {
+    color: var(--color-off-white);
+  }
+
+  .rentouts .description,
+  .callvick .description {
+    font: 400 1rem / 1.5 var(--font-prose);
+  }
+}
+
+@media (min-width: 744px) and (hover: hover) and (pointer: fine) {
+  .card {
+    --title-duration: 280ms;
+    --image-fade-in: 800ms;
+    --image-fade-out: 600ms;
+    /* The ease-in wipe reaches halfway at 65.75% of its duration. */
+    --image-delay: calc(var(--title-duration) * 0.6575);
+  }
+
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    /* Limit the pan to available artwork above the final crop. */
+    background-position: center min(0px, var(--desktop-image-y, 50%) + 100px);
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition:
+      opacity var(--image-fade-out) ease-in-out,
+      background-position var(--image-fade-out) ease-in-out;
+  }
+
+  .backdrop::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to left,
+      var(--project-chip-background) -41.989%,
+      transparent 63.577%
+    );
+    content: "";
+  }
+
+  .card:hover .backdrop {
+    background-position: center var(--desktop-image-y, 50%);
+    opacity: 1;
+    transition-duration: var(--image-fade-in);
+    transition-delay: var(--image-delay);
+  }
+
+  .name {
+    clip-path: inset(0);
+    transition: clip-path var(--title-duration) ease-in;
+  }
+
+  .card:hover .name {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@media (hover: hover) {
+  .card:has(.cardLink:hover) :is(.title, .number) {
+    color: var(--clickable-text-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    --title-duration: 0ms;
+    --image-fade-in: 0ms;
+    --image-fade-out: 0ms;
+  }
+}

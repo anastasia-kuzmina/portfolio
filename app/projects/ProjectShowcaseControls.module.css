@@ -1,0 +1,99 @@
+.showcase {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+.toolbar,
+.tabs,
+.actions,
+.navigation,
+.segmented {
+  display: flex;
+  align-items: center;
+}
+
+.toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.tabs {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.actions {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-inline-start: auto;
+}
+
+.navigation {
+  gap: 8px;
+}
+
+.chip,
+.arrow,
+.segmented {
+  border: 1px solid color-mix(in srgb, var(--showcase-accent, var(--color-accent-teal)) 45%, transparent);
+  border-radius: 9999px;
+}
+
+.chip,
+.arrow,
+.segment {
+  min-height: 34px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.chip {
+  padding-inline: 12px;
+}
+
+.arrow {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: var(--showcase-accent, var(--color-accent-teal));
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.segmented {
+  gap: 2px;
+  padding: 2px;
+}
+
+.segment {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding-inline: 10px;
+  border-radius: 9999px;
+}
+
+.chip[aria-selected="true"],
+.chip[aria-pressed="true"],
+.segment[aria-pressed="true"] {
+  background: var(--showcase-accent, var(--color-accent-teal));
+  color: var(--color-background);
+}
+
+.counter {
+  min-width: 3ch;
+  font-size: 0.75rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.showcase button:focus-visible {
+  outline: 2px solid var(--showcase-accent, var(--color-accent-teal));
+  outline-offset: 2px;
+}

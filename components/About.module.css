@@ -1,0 +1,313 @@
+.panel {
+  --about-width: 810px;
+  --clickable-text-hover: color-mix(in srgb, var(--color-background) 80%, transparent);
+  --about-top: 40px;
+  --about-right: 0px;
+  --about-bold-line: 1.1;
+  --about-meta-size: 0.625rem;
+
+  position: relative;
+  box-sizing: border-box;
+  inline-size: min(100% - var(--about-right), var(--about-width));
+  margin-inline-start: auto;
+  padding: 39px 16px 37px;
+  background: var(--color-off-white);
+  color: var(--color-background);
+  font-size: var(--text-body-sm);
+}
+
+.page {
+  min-block-size: calc(100dvh - var(--about-top));
+  margin-block-start: var(--about-top);
+  margin-inline-end: var(--about-right);
+}
+
+.dialog {
+  position: fixed;
+  inset: var(--about-top) var(--about-right) 0 auto;
+  block-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.dialog[open] {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 800ms, transform 800ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dialog[open][data-closing] {
+  opacity: 0;
+  transform: translateX(calc(100% + var(--about-right)));
+  transition-timing-function: cubic-bezier(0.64, 0, 0.78, 0);
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateX(calc(100% + var(--about-right)));
+  }
+}
+
+.dialog::backdrop {
+  background: transparent;
+}
+
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+:global(body):has(.dialog[open]) > :global(:is(main, footer)) {
+  --color-foreground: var(--color-white-40);
+  --wordmark-rest: var(--color-foreground);
+  color: var(--color-foreground);
+}
+
+:global(body):has(.dialog[open]) > :global([data-project-shell]) {
+  color: var(--color-white-40);
+}
+
+:global(body):has(.dialog[open]) :global([data-project-shell] :is(h1, h2, h3, h4, h5, h6, p, a, dt, dd, li, small, span, summary, figcaption):not([role="img"] *)) {
+  color: var(--color-white-40);
+}
+
+.close {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 17px 16px 0;
+  cursor: pointer;
+}
+
+.close,
+.label {
+  font-family: var(--font-display);
+  font-size: var(--about-meta-size);
+  font-weight: 700;
+  line-height: var(--about-bold-line);
+  text-transform: uppercase;
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr);
+  align-items: end;
+  gap: 2px 4px;
+  max-inline-size: 358px;
+  margin-inline: auto;
+  color: #141414;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: var(--about-bold-line);
+}
+
+.mastheadLeft {
+  text-align: end;
+}
+
+.portrait {
+  inline-size: 90px;
+  block-size: 120px;
+  object-fit: cover;
+}
+
+.mastheadBottom {
+  grid-column: 1 / -1;
+  line-height: 0.9375rem;
+  text-align: center;
+}
+
+.content {
+  display: grid;
+  margin-block-start: 32px;
+}
+
+.intro {
+  display: grid;
+  gap: 4px;
+}
+
+.introduction {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.9375rem;
+  text-transform: uppercase;
+}
+
+.experience {
+  display: grid;
+  gap: 16px;
+  margin-block-start: 21px;
+}
+
+.role {
+  display: grid;
+  gap: 8px;
+}
+
+.roleInfo {
+  display: grid;
+  gap: 8px;
+}
+
+.role:first-child .roleInfo {
+  gap: 4px;
+}
+
+.roleTitle {
+  max-inline-size: 218px;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: pre-line;
+}
+
+.role:first-child .roleTitle {
+  line-height: var(--about-bold-line);
+}
+
+@media (width < 744px) {
+  .masthead {
+    inline-size: min(358px, 100% + 16px);
+    margin-inline-start: 50%;
+    transform: translateX(calc(-50% - 3.4px));
+  }
+
+  .role:nth-child(3) .roleTitle {
+    max-inline-size: 179px;
+  }
+
+  .role:nth-child(4) .roleTitle,
+  .role:nth-child(6) .roleTitle {
+    max-inline-size: none;
+  }
+}
+
+.dates {
+  font-style: italic;
+  font-weight: 500;
+  line-height: var(--about-bold-line);
+}
+
+.roleDescription {
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.contact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-start: 32px;
+}
+
+.contactNames {
+  display: flex;
+  justify-content: space-between;
+  inline-size: min(100%, 274px);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--about-bold-line);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.instagram {
+  font-family: var(--font-body);
+}
+
+@media (min-width: 744px) {
+  .panel {
+    --about-width: 680px;
+    --about-top: 24px;
+    --about-right: 24px;
+    --about-columns: minmax(0, 302px) minmax(0, 1fr);
+
+    padding: 38px 32px 33px;
+  }
+
+  .close {
+    padding: 29px 32px 0;
+  }
+
+  .mastheadFinalLetter {
+    font-size: var(--text-body-sm);
+  }
+
+  .content {
+    margin-block-start: 17px;
+  }
+
+  .intro,
+  .role,
+  .contact {
+    display: grid;
+    grid-template-columns: var(--about-columns);
+    gap: 8px;
+  }
+
+  .intro {
+    align-items: end;
+  }
+
+  .introduction {
+    color: var(--color-ink);
+  }
+
+  .experience {
+    margin-block-start: 14px;
+  }
+
+  .role {
+    align-items: baseline;
+  }
+
+  .role:first-child .roleInfo {
+    gap: 8px;
+  }
+
+  .role .roleTitle {
+    max-inline-size: 197px;
+  }
+
+  .role:not(:first-child) .roleTitle {
+    line-height: 1.3;
+  }
+
+  .roleDescription {
+    max-inline-size: 297px;
+  }
+
+  .contact {
+    margin-block-start: 14px;
+    padding-block: 8px;
+  }
+
+  .contactNames {
+    inline-size: 100%;
+    gap: 3px;
+  }
+
+  .contactNames li {
+    flex: 0 1 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] {
+    transition: none;
+  }
+}

@@ -1,0 +1,64 @@
+@media (prefers-reduced-motion: no-preference) {
+  :is(html[data-home-entrance] .hero, .hero[data-home-entrance]) {
+    --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --copy-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero [data-bulb-orbit] {
+    animation:
+      orbit 20s linear infinite,
+      breathe 20s ease-in-out infinite;
+  }
+
+  :is(html[data-home-entrance] .hero, .hero[data-home-entrance]) [data-bulb-bloom] {
+    animation: bloom 2000ms var(--reveal-ease) both;
+  }
+
+  :is(html[data-home-entrance] .hero, .hero[data-home-entrance]) .masthead h1 {
+    clip-path: inset(-0.1em -0.1em 0);
+  }
+
+  :is(html[data-home-entrance] .hero, .hero[data-home-entrance]) .masthead h1 > span {
+    animation: wordmark-in 1550ms var(--reveal-ease) 150ms both;
+  }
+
+  :is(html[data-home-entrance] .hero, .hero[data-home-entrance]) .masthead nav {
+    --copy-rise: 6px;
+    animation: copy-in 1050ms var(--copy-ease) 950ms both;
+  }
+
+  :is(html[data-home-entrance] .hero, .hero[data-home-entrance]) .intro h2 {
+    --copy-rise: 10px;
+    animation: copy-in 1150ms var(--copy-ease) 1450ms both;
+  }
+
+  :is(html[data-home-entrance] .hero, .hero[data-home-entrance]) .intro p {
+    --copy-rise: 12px;
+    animation: copy-in 1350ms var(--copy-ease) 1950ms both;
+  }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0turn) translateX(10px) rotate(0turn); }
+  to { transform: rotate(1turn) translateX(10px) rotate(-1turn); }
+}
+
+@keyframes breathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.05; }
+}
+
+@keyframes bloom {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wordmark-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes copy-in {
+  from { opacity: 0; transform: translateY(var(--copy-rise)); }
+  to { opacity: 1; transform: translateY(0); }
+}

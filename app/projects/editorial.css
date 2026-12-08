@@ -1,0 +1,81 @@
+[data-project-shell] {
+  --case-ink: #f4f4f5;
+  --case-body: #b4b4bc;
+  --case-meta: #a1a1aa;
+  --case-rule: rgb(255 255 255 / 8%);
+  --case-frame-line: rgb(255 255 255 / 9%);
+  --case-mat: #16171b;
+  --case-paper: #f4f4f6;
+  --case-section-space: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  [data-project-shell] {
+    --case-section-space: 5rem;
+  }
+}
+
+.case-heading,
+.case-section-heading {
+  color: var(--case-ink);
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.case-section-heading {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.case-copy {
+  max-inline-size: 58ch;
+  color: var(--case-body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.case-copy > p + p {
+  margin-block-start: 0.75rem;
+}
+
+.case-meta {
+  color: var(--case-meta);
+  font-weight: 500;
+}
+
+.case-entry {
+  align-content: start;
+  border-block-start: 1px solid var(--case-frame-line);
+  padding-block-start: 1rem;
+}
+
+.case-list {
+  margin-block: 0.875rem;
+  padding-inline-start: 1.2em;
+}
+
+.case-list > li + li {
+  margin-block-start: 0.75rem;
+}
+
+.case-list > li::marker {
+  color: rgb(255 255 255 / 30%);
+}
+
+.case-list strong {
+  color: #e4e4e7;
+  font-weight: 500;
+}
+
+.case-media {
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--case-frame-line);
+  border-radius: 12px;
+  background: var(--case-mat);
+}
+
+.case-media-mobile {
+  border-radius: 18px;
+}

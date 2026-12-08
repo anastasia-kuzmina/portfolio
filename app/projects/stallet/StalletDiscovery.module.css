@@ -1,0 +1,246 @@
+.showcase {
+  --showcase-accent: var(--color-accent-lime);
+  margin-top: 24px;
+}
+
+.stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 480px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-white-10);
+  border-radius: var(--radius-card-lg);
+  background: var(--color-background);
+}
+
+.stageBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 16px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-white-10);
+}
+
+.venues {
+  display: flex;
+  flex: 1 1 300px;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.expandHint,
+.scrollHint,
+.label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.expandHint,
+.caption {
+  color: var(--color-opacity-3);
+}
+
+.scrollport,
+.benchmark,
+.benchmarkScrollport,
+.insights {
+  min-width: 0;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-white-40) transparent;
+}
+
+.scrollport,
+.benchmark {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+}
+
+.audit,
+.navigation,
+.menuComparison,
+.benchmarkScrollport {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.screenshot {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+}
+
+.menuComparison > :last-child .artwork img {
+  max-width: min(100%, 375px);
+}
+
+.caption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.artwork {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--case-frame-line);
+  background: var(--case-mat);
+  cursor: zoom-in;
+}
+
+.scrollport:focus-visible,
+.benchmark:focus-visible,
+.benchmarkScrollport:focus-visible {
+  outline: 2px solid var(--showcase-accent);
+  outline-offset: -2px;
+}
+
+.artwork img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: inherit;
+}
+
+.sitemap {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 4px;
+  background: var(--color-background);
+}
+
+.sitemap ul {
+  display: grid;
+  gap: 6px;
+  border-inline-start: 1px solid var(--color-white-40);
+  padding-inline-start: 10px;
+}
+
+.sitemap li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border: 1px solid var(--color-white-10);
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.sitemap li span,
+.callout .label {
+  color: var(--case-meta);
+}
+
+.benchmarkFrame {
+  position: relative;
+  min-height: 0;
+}
+
+.benchmark {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  height: 100%;
+}
+
+.insights {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--case-frame-line);
+}
+
+.insights p {
+  margin-top: 6px;
+  color: var(--case-body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.callout {
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--case-frame-line);
+}
+
+.scrollHint {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 24px 12px 10px;
+  color: var(--color-off-white);
+  text-align: center;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--color-background));
+  transition: opacity 150ms ease-out;
+}
+
+.scrollHint[data-dismissed="true"] {
+  opacity: 0;
+}
+
+.reveal {
+  animation: preview-reveal 150ms ease-out both;
+}
+
+@keyframes preview-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (min-width: 744px) {
+  .stage { height: 540px; }
+  .scrollport, .benchmark { padding: 20px; }
+  .navigation { gap: 24px; }
+  .menuComparison { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
+}
+
+@media (min-width: 1024px) {
+  .stage { height: 600px; }
+  .scrollport, .benchmark { padding: 24px; }
+  .audit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .benchmark {
+    grid-template-columns: minmax(0, 68fr) minmax(0, 32fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-content: stretch;
+    gap: 20px;
+    overflow: hidden;
+  }
+  .insights {
+    grid-column: 2;
+    grid-row: 1;
+    overflow: auto;
+  }
+  .benchmarkPane {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+  }
+  .benchmarkScrollport {
+    height: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 2px 6px 8px 2px;
+  }
+  .scrollHint {
+    inset-inline: 24px calc(32% + 17px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+  .scrollHint { transition: none; }
+}

@@ -1,0 +1,102 @@
+.title {
+  font-size: clamp(2.25rem, 8vw, var(--text-display-2));
+}
+
+.hero {
+  display: grid;
+  gap: 48px;
+  margin-block-start: 32px;
+}
+
+.cloudStage {
+  --stage-width: 1062.583px;
+  --stage-height: 591.727;
+  --small-cloud-rise: var(--small-cloud-rise-mobile);
+
+  position: relative;
+  isolation: isolate;
+  inline-size: min(100%, var(--stage-width));
+  aspect-ratio: 1062.583 / var(--stage-height);
+  margin-inline: auto;
+}
+
+.bigCloud,
+.smallCloud,
+.laugh {
+  position: absolute;
+}
+
+.bigCloud {
+  z-index: 0;
+  inset-block-start: 0;
+  inset-inline-start: 13.803%;
+  inline-size: 86.197%;
+  block-size: auto;
+}
+
+.smallCloud {
+  z-index: 10;
+  inset-block-end: calc(var(--small-cloud-bottom) / var(--stage-height) * 100%);
+  inset-inline-start: 0;
+  inline-size: 44.818%;
+  transform: translate3d(0, 0, 0);
+}
+
+.cloudArt {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.laugh {
+  z-index: 20;
+  inset-block-start: 4.167%;
+  inset-inline-start: calc(21.838% + 10px);
+  inline-size: 35.844%;
+  block-size: auto;
+  transform: translate3d(calc(var(--laugh-shift) / -2), 0, 0);
+}
+
+.smallCloud,
+.laugh {
+  transition: transform var(--cloud-duration) ease-out;
+}
+
+.cloudStage[data-scrolled] .smallCloud {
+  transform: translate3d(0, calc(-1 * var(--small-cloud-rise)), 0);
+}
+
+.cloudStage[data-scrolled] .laugh {
+  transform: translate3d(calc(var(--laugh-shift) / 2), 0, 0);
+}
+
+@media (min-width: 744px) {
+  .hero {
+    grid-template-columns: clamp(280px, 42vw, 527px) minmax(0, 1fr);
+    gap: 118px;
+  }
+
+  .cloudStage {
+    --small-cloud-rise: var(--small-cloud-rise-desktop);
+
+    inline-size: var(--stage-width);
+    margin-block-start: -89px;
+    margin-inline: 0;
+  }
+
+  .smallCloud {
+    inset-block-end: calc(var(--small-cloud-bottom) * 1px);
+  }
+
+  .laugh {
+    inset-inline-start: 21.838%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloudStage :is(.smallCloud, .laugh),
+  .cloudStage[data-scrolled] :is(.smallCloud, .laugh) {
+    transition: none;
+    transform: none;
+  }
+}

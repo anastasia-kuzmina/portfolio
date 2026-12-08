@@ -1,0 +1,191 @@
+.timeline {
+  --rail: rgb(255 255 255 / 15%);
+  --node-size: 12px;
+  --node-center: calc(var(--node-size) / 2);
+  --step-gap: 24px;
+  display: grid;
+  gap: var(--step-gap);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--node-size) minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  --reveal-offset: -12px;
+}
+
+.card {
+  --reveal-duration: var(--card-reveal-duration);
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-white-10);
+  border-block-start-color: var(--color-accent-lime);
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-card-lg);
+  background: var(--color-white-10);
+}
+
+.node {
+  --reveal-duration: var(--node-reveal-duration);
+  z-index: 1;
+  width: var(--node-size);
+  height: var(--node-size);
+  border-radius: 50%;
+  background: var(--color-accent-lime);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-lime) 20%, transparent);
+}
+
+.stem {
+  width: 1px;
+  background: var(--rail);
+}
+
+@media (width < 1024px) {
+  .stem {
+    position: absolute;
+    inset-inline-start: calc(var(--node-center) - 0.5px);
+    inset-block: var(--node-center) calc(-1 * (var(--step-gap) + var(--node-center)));
+  }
+
+  .step:last-child .stem {
+    display: none;
+  }
+
+  .stem::after {
+    position: absolute;
+    inset: 0;
+    background: var(--color-accent-lime);
+    content: "";
+    transform-origin: top;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline[data-mode="vertical"] :is(.card, .node) {
+      transition: opacity var(--reveal-duration) ease-out, transform var(--reveal-duration) ease-out;
+    }
+
+    .timeline[data-mode="vertical"] .step[data-reached="false"] .node {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    .timeline[data-mode="vertical"] .step[data-reached="false"] .card {
+      opacity: 0;
+      transform: translateX(12px);
+    }
+
+    .timeline[data-mode="vertical"] .stem::after {
+      transition: transform var(--vertical-line-duration) ease-out;
+    }
+
+    .timeline[data-mode="vertical"] .step[data-segment-reached="false"] .stem::after {
+      transform: scaleY(0);
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .timeline {
+    --column-gap: 16px;
+    --stem-height: 24px;
+    --rail-inset: calc((100% - 6 * var(--column-gap)) / 14);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: auto var(--node-size) auto;
+    gap: 0 var(--column-gap);
+  }
+
+  .timeline::before,
+  .timeline::after {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: center;
+    height: 1px;
+    margin-inline: var(--rail-inset);
+    background: var(--rail);
+    content: "";
+  }
+
+  .timeline::after {
+    background: var(--color-accent-lime);
+    transform-origin: left;
+  }
+
+  .step {
+    grid-column: calc(var(--step-index) + 1);
+    grid-row: 1 / -1;
+    grid-template: subgrid / minmax(0, 1fr);
+  }
+
+  .node {
+    grid-area: 2 / 1;
+    justify-self: center;
+  }
+
+  .stem {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: center;
+    height: var(--stem-height);
+  }
+
+  .card {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: center;
+    width: min(185%, 192px);
+    margin-block-end: var(--stem-height);
+  }
+
+  .step:first-child .card {
+    justify-self: start;
+  }
+
+  .step:last-child .card {
+    justify-self: end;
+  }
+
+  .step:nth-child(even) {
+    --reveal-offset: 12px;
+  }
+
+  .step:nth-child(even) .stem,
+  .step:nth-child(even) .card {
+    grid-row: 3;
+    align-self: start;
+  }
+
+  .step:nth-child(even) .card {
+    margin-block: var(--stem-height) 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline[data-mode="horizontal"]::after {
+      transition: transform var(--line-duration) cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .timeline[data-mode="horizontal"] :is(.card, .node) {
+      transition: opacity var(--reveal-duration) ease-out, transform var(--reveal-duration) ease-out;
+      transition-delay: calc(var(--step-index) * var(--step-stagger));
+    }
+
+    .timeline[data-mode="horizontal"][data-started="false"]::after {
+      transform: scaleX(0);
+    }
+
+    .timeline[data-mode="horizontal"][data-started="false"] :is(.card, .node) {
+      opacity: 0;
+    }
+
+    .timeline[data-mode="horizontal"][data-started="false"] .card {
+      transform: translateY(var(--reveal-offset));
+    }
+
+    .timeline[data-mode="horizontal"][data-started="false"] .node {
+      transform: scale(0.6);
+    }
+  }
+}
+
