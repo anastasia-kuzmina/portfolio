@@ -109,11 +109,11 @@ export function HomeHero({ header, intro }: { header: ReactNode; intro: ReactNod
   }, []);
 
   return (
-    <div ref={hero} className={`${styles.hero} relative isolate grid grid-rows-[minmax(5rem,1fr)_auto]`}>
+    <div ref={hero} className={`${styles.hero} relative isolate grid h-dvh grid-rows-[minmax(5rem,1fr)_auto]`}>
       <GradientBulb motionRef={glow} />
       <div className={`${styles.masthead} [container-type:size]`}>{header}</div>
       <div
-        className={`${styles.intro} px-(--page-padding-inline) pt-2 pb-4 min-[744px]:pb-6`}
+        className={`${styles.intro} px-(--page-padding-inline) pt-2 pb-[16px] min-[744px]:pb-[40px]`}
         onAnimationEnd={(event) => {
           if (event.target instanceof HTMLParagraphElement) settleHomeHeroEntrance(hero.current);
         }}

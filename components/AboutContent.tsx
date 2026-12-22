@@ -96,8 +96,8 @@ export function AboutContent() {
           <h2 id="about-contact" className={styles.label}>contact:</h2>
           <ul className={styles.contactNames}>
             <li>
-              <a className={styles.email} href="mailto:kuzmina.fav@gmail.com">
-                kuzmina.fav@gmail.com
+              <a href="mailto:kuzmina.fav@gmail.com">
+                EMAIL
               </a>
             </li>
             <li>

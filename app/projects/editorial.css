@@ -44,6 +44,10 @@
   font-weight: 500;
 }
 
+dt.case-meta {
+  color: var(--color-white);
+}
+
 .case-entry {
   align-content: start;
   border-block-start: 1px solid var(--case-frame-line);

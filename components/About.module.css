@@ -233,11 +233,6 @@
   text-transform: uppercase;
 }
 
-.email {
-  text-transform: none;
-  overflow-wrap: anywhere;
-}
-
 .instagram {
   font-family: var(--font-body);
 }

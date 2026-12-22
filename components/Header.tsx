@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import styles from "./Header.module.css";
 import { HeaderWordmark } from "./HeaderWordmark";
@@ -47,9 +48,9 @@ export function Header({ project }: { project?: ProjectMetadata } = {}) {
       </nav>
 
       {project && (
-        <>
+        <Fragment key={project.liveUrl}>
           <div
-            className={`h-px w-full ${projectDivider[project.accent ?? "orange"]}`}
+            className={`${styles.divider} h-px w-full ${projectDivider[project.accent ?? "orange"]}`}
             aria-hidden="true"
           />
           <div className={`${projectRow} ${styles.projectMetadata}`}>
@@ -59,7 +60,7 @@ export function Header({ project }: { project?: ProjectMetadata } = {}) {
               {project.liveLabel}<span aria-hidden="true">{"\u00a0↗"}</span>
             </a>
           </div>
-        </>
+        </Fragment>
       )}
     </header>
   );
