@@ -27,7 +27,7 @@ export function Header({ project }: { project?: ProjectMetadata } = {}) {
         <HeaderWordmark accent={project ? (project.accent ?? "orange") : undefined} />
       </NameTag>
 
-      <nav aria-label="Main" className={project ? projectRow : "flex items-center justify-between whitespace-nowrap text-metatext"}>
+      <nav aria-label="Main" className={`${styles.navigation} ${project ? projectRow : "flex items-center justify-between whitespace-nowrap text-metatext"}`}>
         {project ? (
           <Link
             href="/"

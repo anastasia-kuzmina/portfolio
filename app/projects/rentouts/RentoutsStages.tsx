@@ -87,7 +87,7 @@ function VisualIdentity() {
         </div>
         <div className={styles.teal}>
           <h3 className="text-h3">#058C84</h3>
-          <p>A calm, teal-green shade that symbolizes trust, stability, and growth. It provides a soothing contrast to the vibrant red-pink, balancing the palette with a sense of reliability and harmon</p>
+          <p>A calm, teal-green shade that symbolizes trust, stability, and growth. It provides a soothing contrast to the vibrant red-pink, balancing the palette with a sense of reliability and harmony.</p>
         </div>
       </div>
       <div className={styles.threeColumns}>

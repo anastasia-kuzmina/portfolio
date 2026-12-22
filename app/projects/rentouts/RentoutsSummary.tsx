@@ -18,11 +18,11 @@ const steps = [
     "Built a lightweight design system covering typography, a neutral palette, and reusable brand components, using the primary color sparingly for icons and illustrations.",
   ],
   [
-    "Collaboration and delivery",
+    "High-fi mockups",
     "Turned the wireframes and design system into responsive high-fidelity layouts across all key screens, pop-ups, and forms.",
   ],
   [
-    "High-fi mockups",
+    "Collaboration and delivery",
     "Partnered closely with the developer during build to ensure near pixel-perfect implementation, delivering a final product aligned with client expectations.",
   ],
 ] as const;

@@ -51,6 +51,11 @@
   outline-offset: 3px;
 }
 
+.navigation a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 @media (hover: hover) {
   .wordmarkLink[href]:hover {
     color: var(--wordmark-hover);
@@ -60,6 +65,14 @@
 @media (min-width: 744px) {
   .header {
     --header-top: 40px;
+  }
+
+  .navigation a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-block: 16px;
   }
 
   .name {

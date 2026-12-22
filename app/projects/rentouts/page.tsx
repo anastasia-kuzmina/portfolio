@@ -17,14 +17,14 @@ const NEXT_PROJECT = { href: "/projects/callvick", title: "Callvick" };
 const facts = [
   ["Client", "Codewavelabs"],
   ["My role", "Lead UI/UX designer"],
-  ["Duration", "2 month"],
+  ["Duration", "2 months"],
   ["Target market", "Sri Lankan rental market, launching initially in Colombo"],
 ] as const;
 
 const features = [
   "Advanced property search with filters",
   "Detailed, easy-to-scan listing pages",
-  "Direct tenant–owner messaging",
+  "Tenant–owner contact by email or messaging apps after request approval",
   "Streamlined listing and inquiry management",
   "Built-in meeting scheduling",
 ];

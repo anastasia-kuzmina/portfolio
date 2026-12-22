@@ -10,10 +10,11 @@
   box-sizing: border-box;
   inline-size: min(100% - var(--about-right), var(--about-width));
   margin-inline-start: auto;
-  padding: 39px 16px 37px;
+  padding: 32px 16px 24px;
   background: var(--color-off-white);
   color: var(--color-background);
   font-size: var(--text-body-sm);
+  font-style: normal;
 }
 
 .page {
@@ -129,7 +130,7 @@
 
 .content {
   display: grid;
-  margin-block-start: 32px;
+  margin-block-start: 20px;
 }
 
 .intro {
@@ -138,26 +139,26 @@
 }
 
 .introduction {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 0.9375rem;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
 }
 
 .experience {
   display: grid;
-  gap: 16px;
-  margin-block-start: 21px;
+  gap: 12px;
+  margin-block-start: 16px;
 }
 
 .role {
   display: grid;
-  gap: 8px;
+  gap: 4px;
 }
 
 .roleInfo {
   display: grid;
-  gap: 8px;
+  gap: 4px;
 }
 
 .role:first-child .roleInfo {
@@ -185,10 +186,6 @@
     transform: translateX(calc(-50% - 3.4px));
   }
 
-  .role:nth-child(3) .roleTitle {
-    max-inline-size: 179px;
-  }
-
   .role:nth-child(4) .roleTitle,
   .role:nth-child(6) .roleTitle {
     max-inline-size: none;
@@ -196,14 +193,23 @@
 }
 
 .dates {
-  font-style: italic;
-  font-weight: 500;
+  font-style: normal;
+  font-weight: 400;
   line-height: var(--about-bold-line);
 }
 
 .roleDescription {
-  font-weight: 500;
-  line-height: 1.25rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.note {
+  display: grid;
+  gap: 4px;
+  margin-block-start: 12px;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .contact {
@@ -211,18 +217,25 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  margin-block-start: 32px;
+  margin-block-start: 16px;
 }
 
 .contactNames {
   display: flex;
-  justify-content: space-between;
-  inline-size: min(100%, 274px);
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px 14px;
+  inline-size: min(100%, 286px);
   font-family: var(--font-display);
   font-weight: 700;
   line-height: var(--about-bold-line);
   letter-spacing: -0.02em;
   text-transform: uppercase;
+}
+
+.email {
+  text-transform: none;
+  overflow-wrap: anywhere;
 }
 
 .instagram {
@@ -236,7 +249,7 @@
     --about-right: 24px;
     --about-columns: minmax(0, 302px) minmax(0, 1fr);
 
-    padding: 38px 32px 33px;
+    padding: 32px 32px 24px;
   }
 
   .close {
@@ -248,11 +261,12 @@
   }
 
   .content {
-    margin-block-start: 17px;
+    margin-block-start: 14px;
   }
 
   .intro,
   .role,
+  .note,
   .contact {
     display: grid;
     grid-template-columns: var(--about-columns);
@@ -260,7 +274,7 @@
   }
 
   .intro {
-    align-items: end;
+    align-items: baseline;
   }
 
   .introduction {
@@ -268,7 +282,7 @@
   }
 
   .experience {
-    margin-block-start: 14px;
+    margin-block-start: 12px;
   }
 
   .role {
@@ -276,7 +290,7 @@
   }
 
   .role:first-child .roleInfo {
-    gap: 8px;
+    gap: 4px;
   }
 
   .role .roleTitle {
@@ -292,17 +306,13 @@
   }
 
   .contact {
-    margin-block-start: 14px;
-    padding-block: 8px;
+    margin-block-start: 12px;
+    padding-block: 4px;
   }
 
   .contactNames {
     inline-size: 100%;
-    gap: 3px;
-  }
-
-  .contactNames li {
-    flex: 0 1 100px;
+    gap: 8px 14px;
   }
 }
 

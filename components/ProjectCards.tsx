@@ -44,18 +44,13 @@ export function ProjectCards() {
     >
       {projects.map((project) => (
         <article key={project.id} className={`${styles.card} ${styles[project.id]}`}>
-          <div
-            className={styles.backdrop}
-            aria-hidden="true"
-            style={{ backgroundImage: `url(/images/homepage/${project.image})` }}
-          />
           <div className={styles.preview}>
             <Image
               className={styles.image}
               src={`/images/homepage/${project.image}`}
               alt={`${project.title} project artwork`}
               fill
-              sizes="140vw"
+              sizes="(min-width: 744px) 62vw, 100vw"
             />
           </div>
 

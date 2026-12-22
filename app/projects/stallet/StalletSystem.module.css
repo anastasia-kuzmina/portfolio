@@ -486,7 +486,7 @@
 .eventCardReveal p {
   margin: 0;
   padding: 14px;
-  color: #fff;
+  color: var(--stallet-ink);
   font: 700 0.9375rem / 1.18 var(--stallet-nunito-event), sans-serif;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -635,13 +635,13 @@
 
 .eventRow:has(:focus-visible) {
   --list-highlight: var(--stallet-autumn-red);
-  --list-foreground: #fff;
+  --list-foreground: var(--stallet-ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .eventRow:hover {
     --list-highlight: var(--stallet-autumn-red);
-    --list-foreground: #fff;
+    --list-foreground: var(--stallet-ink);
   }
 }
 

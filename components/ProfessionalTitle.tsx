@@ -6,18 +6,12 @@ export function ProfessionalTitle() {
     >
       <h2
         id="professional-title"
-        className="w-full text-metatext uppercase"
+        className="w-full text-h5"
       >
-        <span className="min-[744px]:hidden">
-          COMMITTED visual and UI/UX Designer
-        </span>
-        <span className="hidden min-[744px]:inline">
-          COMMITTED VISUAL &amp; UI/UX DESIGNER
-        </span>
+        Product Designer · UX/UI &amp; Visual Design
       </h2>
       <p className="font-body text-body-sm">
-        Turning complex systems into clear, accessible products, combining
-        business logic, hands-on craft, and AI-assisted workflows.
+        I design responsive digital products and reusable UI systems, from Figma prototypes to production-ready interfaces.
       </p>
     </section>
   );

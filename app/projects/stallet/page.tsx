@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Stallet | Portfolio" };
 const NEXT_PROJECT = { href: "/projects/rentouts", title: "Rentouts" };
 
 const facts = [
-  ["Client", "We Love Managemet"],
+  ["Client", "We Love Management"],
   ["My role", "Lead UI/UX Designer"],
   ["Duration", "5 months"],
   ["Goal", "Redesign the website for Stallet, a Swedish folk music venue, so different audiences can easily search and filter diverse events while keeping WordPress content management simple."],
@@ -27,7 +27,7 @@ export default function StalletPage() {
     <>
       <Header
         project={{
-          category: "MISIC venue website",
+          category: "MUSIC venue website",
           year: "2026",
           liveLabel: "Stallet.live",
           liveUrl: "https://stallet.live/",

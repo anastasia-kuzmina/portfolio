@@ -24,7 +24,8 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Anastasia Kuzmina — Product & Visual Designer",
+  description: "Portfolio of Anastasia Kuzmina, a product and visual designer working on responsive digital products, UX/UI design, and reusable UI systems.",
 };
 
 export default function RootLayout({

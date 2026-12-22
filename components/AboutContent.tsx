@@ -9,16 +9,16 @@ const experience = [
       "Designed end-to-end web interfaces and digital products balancing user usability with business goals. Delivered UX/UI for a rental property web app, a website and interface for an AI-driven customer support platform, and custom websites for growing businesses. Integrated AI tools into discovery, wireframing, and prototyping workflows to iterate faster while maintaining high visual craft.",
   },
   {
-    title: "Visual Designer —\nWe Encourage Oy, Finland",
-    dates: "Oct 2020 – Oct 2021",
-    description:
-      "Refreshed the startup's visual identity and evolved its brand guidelines while preserving its core character. Partnered directly with the team to produce cohesive social media and marketing visuals.",
-  },
-  {
     title: "Personal Assistant — City of Helsinki",
     dates: "Sep 2021 – Feb 2025",
     description:
       "Supported individuals with disabilities in daily life, strengthening my practical empathy, clear communication, and firsthand understanding of accessibility.",
+  },
+  {
+    title: "Visual Designer —\nWe Encourage Oy, Finland",
+    dates: "Oct 2020 – Oct 2021",
+    description:
+      "Refreshed the startup's visual identity and evolved its brand guidelines while preserving its core character. Partnered directly with the team to produce cohesive social media and marketing visuals.",
   },
   {
     title: "Career Transition & Design Education",
@@ -66,8 +66,7 @@ export function AboutContent() {
         <section aria-labelledby="about-intro" className={styles.intro}>
           <h2 id="about-intro" className={styles.label}>about:</h2>
           <p className={styles.introduction}>
-            My My background in accounting, tax consulting, and marketing makes it natural to tie design choices to business goals, work with structured data, and collaborate smoothly with product teams.<br />
-            I’ve brought that perspective to projects ranging from music venue and apartment rental websites to an AI-powered chatbot solution and UX research on payslip usability.
+            My background in finance and marketing helps me connect design decisions with business needs and make sense of complex information. My experience supporting people with disabilities has also shaped my approach to accessibility.
           </p>
         </section>
 
@@ -83,12 +82,22 @@ export function AboutContent() {
           ))}
         </ol>
 
+        <section aria-labelledby="about-tools" className={styles.note}>
+          <h2 id="about-tools" className={styles.label}>tools:</h2>
+          <p>Figma is my primary design tool. I also have basic skills in After Effects, Photoshop, and Canva.</p>
+        </section>
+
+        <section aria-labelledby="about-colophon" className={styles.note}>
+          <h2 id="about-colophon" className={styles.label}>colophon:</h2>
+          <p>This portfolio was designed in Figma, scaffolded with AI using Next.js and Tailwind CSS, and manually refined for hierarchy, responsiveness, and details.</p>
+        </section>
+
         <section aria-labelledby="about-contact" className={styles.contact}>
           <h2 id="about-contact" className={styles.label}>contact:</h2>
           <ul className={styles.contactNames}>
             <li>
-              <a href="https://www.behance.net/anastasia_kuzmina" target="_blank" rel="noopener noreferrer">
-                Behance
+              <a className={styles.email} href="mailto:kuzmina.fav@gmail.com">
+                kuzmina.fav@gmail.com
               </a>
             </li>
             <li>
