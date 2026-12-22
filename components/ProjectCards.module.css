@@ -53,6 +53,10 @@
   white-space: nowrap;
 }
 
+.description {
+  color: var(--color-body-copy);
+}
+
 .number {
   font-weight: 400;
 }
@@ -163,7 +167,7 @@
 
   .rentouts .description,
   .callvick .description {
-    font: 400 1rem / 1.5 var(--font-prose);
+    font: 400 1rem / 1.5 var(--font-body);
   }
 }
 

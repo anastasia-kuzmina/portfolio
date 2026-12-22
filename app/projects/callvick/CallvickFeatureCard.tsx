@@ -18,7 +18,7 @@ export function CallvickFeatureCard({
       <Image className={process ? undefined : "hidden"} src={iconSrc} alt="" width={24} height={24} />
       <div className="grid gap-2">
         <h3 className={process ? "text-base font-semibold leading-tight text-accent-teal" : "case-heading text-h4"}>{title}</h3>
-        <div className={process ? "text-body-sm" : "case-copy"}>
+        <div className={process ? "text-body-sm text-body-copy" : "case-copy"}>
           {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </div>

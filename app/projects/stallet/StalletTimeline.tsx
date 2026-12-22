@@ -143,7 +143,7 @@ export function StalletTimeline() {
                 <span>{String(index + 1).padStart(2, "0")}</span>
               </div>
               <h3 className="font-display text-base font-bold leading-tight text-off-white">{title}</h3>
-              <p className="text-body-sm text-opacity-3">{description}</p>
+              <p className="text-body-sm text-body-copy">{description}</p>
             </article>
           </li>
         ))}

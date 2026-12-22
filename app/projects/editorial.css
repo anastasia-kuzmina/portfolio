@@ -1,6 +1,6 @@
 [data-project-shell] {
   --case-ink: #f4f4f5;
-  --case-body: #b4b4bc;
+  --case-body: var(--color-body-copy);
   --case-meta: #a1a1aa;
   --case-rule: rgb(255 255 255 / 8%);
   --case-frame-line: rgb(255 255 255 / 9%);
@@ -42,10 +42,6 @@
 .case-meta {
   color: var(--case-meta);
   font-weight: 500;
-}
-
-dt.case-meta {
-  color: var(--color-white);
 }
 
 .case-entry {

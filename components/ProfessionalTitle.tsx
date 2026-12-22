@@ -15,7 +15,7 @@ export function ProfessionalTitle() {
           PRODUCT &amp; VISUAL DESIGNER
         </span>
       </h2>
-      <p className="font-body text-body-sm">
+      <p className="font-body text-body-sm text-body-copy">
         Clear, accessible interfaces for complex products—from Figma systems to working prototypes built with AI and code.
       </p>
     </section>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Open_Sans, Roboto_Flex } from "next/font/google";
+import { Geist, Roboto_Flex } from "next/font/google";
 import type { ReactNode } from "react";
 import { homeHeroBootstrap } from "../components/homeHeroEntrance";
 import "./globals.css";
@@ -14,13 +14,6 @@ const robotoFlex = Roboto_Flex({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-roboto-flex",
-});
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-  variable: "--font-open-sans",
 });
 
 export const metadata: Metadata = {
@@ -40,7 +33,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${geist.variable} ${robotoFlex.variable} ${openSans.variable}`}
+      className={`${geist.variable} ${robotoFlex.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: homeHeroBootstrap }} />

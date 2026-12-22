@@ -73,6 +73,10 @@
   border-radius: var(--radius-card);
 }
 
+.principle p {
+  color: var(--case-body);
+}
+
 .swatches {
   display: flex;
   gap: 12px;

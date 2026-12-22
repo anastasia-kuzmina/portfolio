@@ -3,13 +3,13 @@
 @theme static inline {
   --font-display: var(--font-geist), sans-serif;
   --font-body: var(--font-roboto-flex), sans-serif;
-  --font-prose: var(--font-open-sans), sans-serif;
 }
 
 @theme static {
   --color-background: #141212;
   --color-foreground: #fffefe;
   --color-off-white: #fcfcfc;
+  --color-body-copy: #d4d4d8;
   --color-white: #ffffff;
   --color-ink: #000000;
   --color-white-10: rgb(255 255 255 / 10%);
@@ -91,6 +91,11 @@
 }
 
 @layer base {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
   }
